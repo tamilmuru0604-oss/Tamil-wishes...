@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Season Wishes</title>
+<style>
+body {
+    margin:0; font-family: 'Segoe UI', sans-serif;
+    text-align:center; overflow-x:hidden;
+    background: linear-gradient(-45deg, #0f2027, #203a43, #2c5364, #000428);
+    background-size:400% 400%; animation:bgMove 15s ease infinite; color:white;
+}
+@keyframes bgMove {0%{background-position:0% 50%;}50%{background-position:100% 50%;}100%{background-position:0% 50%;}}
+
+.typing {overflow:hidden; white-space:nowrap; margin:30px auto;
+animation:typing 4s steps(40,end), blink 0.8s infinite;
+border-right:3px solid white; width:fit-content; font-size:30px;}
+@keyframes typing {from{width:0} to{width:100%}} 
+@keyframes blink {50%{border-color:transparent}}
+
+.card {
+    margin:25px; padding:25px; border-radius:20px;
+    background: rgba(255,255,255,0.12); backdrop-filter: blur(10px);
+    box-shadow:0 8px 32px rgba(0,0,0,0.4); animation:fadeUp 1.2s ease;
+}
+@keyframes fadeUp {from{opacity:0; transform:translateY(40px);} to{opacity:1; transform:translateY(0);}}
+.card:hover {transform: scale(1.06); transition:0.4s;}
+
+.glow {animation:glowText 1.5s infinite alternate;}
+@keyframes glowText {from{text-shadow:0 0 5px #fff;} to{text-shadow:0 0 18px #ffd700;}}
+
+img {width:260px; border-radius:18px;}
+footer {margin:30px; opacity:0.8;}
+
+/* 🎶 MUSIC BUTTON */
+.music-btn {position:fixed; top:15px; right:15px; background: rgba(255,255,255,0.3);
+border:none; color:white; padding:10px 15px; border-radius:10px; font-size:16px; cursor:pointer; z-index:1000;}
+
+/* ❄️ SNOW, HEARTS, STARS */
+.snow {position:fixed; top:-10px; color:white; font-size:14px; animation:fall linear infinite; pointer-events:none;}
+@keyframes fall {to{transform:translateY(110vh);}}
+.heart {position:fixed; bottom:-20px; font-size:20px; color:pink; animation:floatUp 6s linear infinite;}
+@keyframes floatUp {to{transform:translateY(-120vh); opacity:0;}}
+.star {position:fixed; width:2px; height:2px; background:white; animation:twinkle 2s infinite alternate;}
+@keyframes twinkle {from{opacity:0.3;} to{opacity:1;}}
+
+/* 🎁 CUSTOM POPUP */
+#wishPopup {
+    position: fixed; top:50%; left:50%; transform:translate(-50%, -50%);
+    background: rgba(255,255,255,0.9); color:#222;
+    padding:30px; border-radius:20px; width:90%; max-width:400px;
+    box-shadow:0 8px 32px rgba(0,0,0,0.4); font-family:'Courier New', monospace;
+    text-align:center; z-index:2000; opacity:0; transition:0.8s;
+}
+#wishPopup.show {opacity:1;}
+#wishPopup h2 {color:#e91e63; font-family:'Georgia', serif; margin-bottom:15px;}
+#wishPopup p {color:#3f51b5; font-family:'Tahoma', sans-serif; margin:5px 0; font-size:16px;}
+</style>
+</head>
+<body>
+
+<h1 class="typing">✨ Season of Joy & New Beginnings ✨</h1>
+
+<!-- 🎶 PLAY / PAUSE MUSIC BUTTON -->
+<button class="music-btn" id="musicBtn">Play Music 🎵</button>
+<audio id="bgMusic" loop>
+    <source src="tamil_flute_soft.mp3" type="audio/mpeg">
+</audio>
+
+<!-- 🎁 CUSTOM POPUP DIV -->
+<div id="wishPopup">
+    <h2>❤️ Tamil Heartly Wishes You! ❤️</h2>
+    <p>May your day be filled with love and happiness 💖</p>
+    <p>Wishing peace and joy to you and your family 🌸</p>
+    <p>Enjoy this festive season together 🎄✨</p>
+</div>
+
+<!-- 🎄 CHRISTMAS WISH -->
+<div class="card">
+    <h2>🎄 Christmas Wishes 🎄</h2>
+    <p class="glow">May your Christmas be filled with love, joy, and magical moments ✨🎄</p>
+    <img src="https://images.unsplash.com/photo-1543589077-47d81606c1bf">
+</div>
+
+<!-- 🎆 NEW YEAR WISH -->
+<div class="card">
+    <h2>🎆 New Year Wishes 🎆</h2>
+    <p class="glow">Happy New Year! May your year be full of success, joy, and beautiful moments 🌟🎆</p>
+    <img src="https://images.unsplash.com/photo-1513151233558-d860c5398176">
+</div>
+
+<footer>💫 Spread Love • Joy • Smiles 💫</footer>
+
+<script>
+/* ❄️ SNOW */
+for(let i=0;i<40;i++){ let snow=document.createElement("div"); snow.className="snow"; snow.innerHTML="❄"; snow.style.left=Math.random()*100+"vw"; snow.style.animationDuration=3+Math.random()*5+"s"; document.body.appendChild(snow); }
+/* ❤️ HEARTS */
+setInterval(()=>{ let heart=document.createElement("div"); heart.className="heart"; heart.innerHTML="❤️"; heart.style.left=Math.random()*100+"vw"; document.body.appendChild(heart); setTimeout(()=>heart.remove(),6000); },1200);
+/* 🌟 STARS */
+for(let i=0;i<60;i++){ let star=document.createElement("div"); star.className="star"; star.style.top=Math.random()*100+"vh"; star.style.left=Math.random()*100+"vw"; document.body.appendChild(star); }
+
+/* 🎶 PLAY / PAUSE MUSIC BUTTON */
+const musicBtn=document.getElementById("musicBtn");
+const bgMusic=document.getElementById("bgMusic");
+musicBtn.addEventListener("click",()=>{
+    if(bgMusic.paused){ bgMusic.play(); musicBtn.textContent="Pause Music ⏸️"; }
+    else{ bgMusic.pause(); musicBtn.textContent="Play Music 🎵"; }
+});
+document.body.addEventListener("click", function(){ if(bgMusic.paused) bgMusic.play(); },{ once:true });
+
+/* 🎁 SHOW POPUP AUTOMATICALLY & HIDE */
+const wishPopup=document.getElementById("wishPopup");
+setTimeout(()=>{
+    wishPopup.classList.add("show"); // show popup
+    setTimeout(()=>{ wishPopup.classList.remove("show"); },5000); // hide after 5s
+},1500); // show 1.5s after page load
+</script>
+</body>
+</html>
